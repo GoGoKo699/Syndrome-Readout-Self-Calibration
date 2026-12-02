@@ -3,7 +3,7 @@
 Let $`X`$ be the ideal face syndrome and $`Y`$ the recorded bits. For each face $`i`$, write $`u_i=P(Y_i=1\mid X_i=0)`$, $`v_i=P(Y_i=0\mid X_i=1)`$ and $`d_i=1-u_i-v_i`$. The readout channels act independently conditional on $`X`$. Their matrices, with outputs indexing the rows, are
 
 ```math
-T_i=\begin{pmatrix}1-u_i&v_i\\ u_i&1-v_i\end{pmatrix}.
+A_i=\begin{pmatrix}1-u_i&v_i\\ u_i&1-v_i\end{pmatrix}.
 ```
 
 The detector rates stay fixed across the shots and lie in the interior of the region $`d_i\ge d_0>0`$. Each shot measures the usual face checks once. The fit uses empirical histograms of the eleven faces in each pair of cubes incident on a target face.
@@ -34,7 +34,7 @@ Use empirical versions of these formulas to initialize $`u_i`$ and $`d_i`$, then
 For candidate rates indexed by $`\theta`$, form the signed patch histogram
 
 ```math
-\widetilde p_i^\theta=\bigotimes_{j\text{ in patch }i}T_j(\theta)^{-1}\widehat q_i.
+\widetilde p_i^\theta=\bigotimes_{j\text{ in patch }i}A_j(\theta)^{-1}\widehat q_i.
 ```
 
 At the population truth, the inferred masses of $`z_{i,0}`$ and $`z_{i,1}`$ vanish. From the same candidate rates in every patch, compute the simultaneous updates
@@ -53,8 +53,8 @@ Run one forward-only pass before updating both rates together. Each pass uses lo
 Write $`\Delta u=u-u_*`$, $`\Delta v=v-v_*`$ for errors relative to the true rates and set $`W=\max(\|\Delta u\|_\infty/\epsilon,\|\Delta v\|_\infty)`$. In one coordinate, the exact change of inverse model has off-diagonal entries
 
 ```math
-[T_j(\theta)^{-1}T_j(\theta_*)]_{1,0}=-\Delta u_j/d_j,\qquad
-[T_j(\theta)^{-1}T_j(\theta_*)]_{0,1}=-\Delta v_j/d_j.
+[A_j(\theta)^{-1}A_j(\theta_*)]_{1,0}=-\Delta u_j/d_j,\qquad
+[A_j(\theta)^{-1}A_j(\theta_*)]_{0,1}=-\Delta v_j/d_j.
 ```
 
 Its two diagonal entries are one minus the corresponding off-diagonal entry. For $`W`$ sufficiently small, expanding the product over the patch gives

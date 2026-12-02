@@ -45,13 +45,13 @@ For a probability derivative $As$, the Fisher norm is
 
 This is uniformly equivalent to the squared Euclidean norm of $s$ as $\epsilon\to0$. The fixed tensor channel $A$ is invertible and every entry is positive. In particular $q_y\ge \min_x A_{yx}>0$.
 
-Let $P_F$ restrict a vector to the forbidden words. For any centered $s$, the squared Fisher distance to the nuisance tangent for $p$ is bounded above and below by constants times $\|P_Fs\|_2^2$. The lower bound follows because that tangent vanishes on $F$. For the upper bound, change the allowed part by the centered nuisance vector
+Let $P_F$ restrict a vector to the forbidden words. For any centered $s$, the squared Fisher distance to the nuisance tangent for $p$ is bounded above and below by constants times $`\|P_Fs\|_2^2`$. The lower bound follows because that tangent vanishes on $F$. For the upper bound, change the allowed part by the centered nuisance vector
 
 ```math
 -s|_C-\left(\sum_{z\in F}s_z\right)p .
 ```
 
-Only $P_Fs$ and its total mass times $p$ remain. Their joint Euclidean norm is bounded by a fixed multiple of $\|P_Fs\|_2$ since the patch size is fixed and $\|p\|_2\le1$. These bounds hold for arbitrary coefficients on the detector displacements, so profiling over the other detector rates preserves the equivalence.
+Only $P_Fs$ and its total mass times $p$ remain. Their joint Euclidean norm is bounded by a fixed multiple of $`\|P_Fs\|_2`$ since the patch size is fixed and $`\|p\|_2\le1`$. These bounds hold for arbitrary coefficients on the detector displacements, so profiling over the other detector rates preserves the equivalence.
 
 For clarity, use $z+j$ or $z-j$ to add or delete face $j$ in the subset denoted by $z$. Direct differentiation gives $A_j^{-1}(\partial_{u_j}A_j)|0\rangle=(|1\rangle-|0\rangle)/d_j$ and $A_j^{-1}(\partial_{v_j}A_j)|1\rangle=(|0\rangle-|1\rangle)/d_j$, with the unused column zero in each case. A single bit change violates at least one parity, so the forbidden parts of the two latent probability derivatives are $U_j/d_j$ and $V_j/d_j$, where
 
@@ -94,7 +94,7 @@ R_i(z)=p_{z+i}
 =O(\epsilon^3).
 ```
 
-The last equality follows because the three products in the sum account for all pairings of $z+i$ to order $\epsilon^2$, once each. On weight-five rows, the direct reverse contribution is at most $O(\epsilon^3)$. Each subtracted term is also $O(\epsilon^3)$, since its factors use a two-face and a four-face probability. Therefore $\|R_i\|_2=O(\epsilon^2)$. Taking the forward displacement in the definition of $R_i$ gives the required efficient-information upper bound.
+The last equality follows because the three products in the sum account for all pairings of $z+i$ to order $\epsilon^2$, once each. On weight-five rows, the direct reverse contribution is at most $O(\epsilon^3)$. Each subtracted term is also $O(\epsilon^3)$, since its factors use a two-face and a four-face probability. Therefore $`\|R_i\|_2=O(\epsilon^2)`$. Taking the forward displacement in the definition of $R_i$ gives the required efficient-information upper bound.
 
 For a lower bound that profiles the other reverse rates as well, choose for each $i$ a weight-three row $`z_i=\{i,j,k\}`$ where $j,k$ are opposite faces on an axis different from that of $i$. These six rows are distinct because the opposite pair is the unique opposite pair in each chosen triple. At its designated row, $R_i(z_i)/\epsilon^2\to -2w_{ij}w_{ik}\ne0$. In either column indexed by the opposite pair, a required adjacent-pair weight vanishes. Every column indexed outside that triple contributes $O(\epsilon^3)$ by the four-face pairing identity. Thus the six selected rows of the rescaled reverse matrix converge to a nonsingular diagonal matrix.
 
