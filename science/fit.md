@@ -10,7 +10,7 @@ The detector rates stay fixed across the shots and lie in the interior of the re
 
 ## Patterns and initialization
 
-On the dual cubic lattice, let $`i`$ be the edge joining the centers of the two cubes. Choose one elementary square through $`i`$. Its trace on the patch is $``\pi_i=\{i,a,b\}``$, with one outer face $`a`$ and $`b`$ on either side. Use $`0`$ for the empty pattern and $``z_{i,0}=\{i\}``$, $``z_{i,1}=\{a,b\}``$ for the two forbidden patterns. Both forbidden patterns have odd parity in both cubes. The only single-face flip that restores both parities is $`i`$, which gives $`0`$ and $`\pi_i`$, respectively.
+On the dual cubic lattice, let $`i`$ be the edge joining the centers of the two cubes. Choose one elementary square through $`i`$. Its trace on the patch is $`\pi_i=\{i,a,b\}`$, with one outer face $`a`$ and $`b`$ on either side. Use $`0`$ for the empty pattern and $`z_{i,0}=\{i\}`$, $`z_{i,1}=\{a,b\}`$ for the two forbidden patterns. Both forbidden patterns have odd parity in both cubes. The only single-face flip that restores both parities is $`i`$, which gives $`0`$ and $`\pi_i`$, respectively.
 
 Consider data faults that flip independent elementary dual squares with probabilities $`\epsilon`$ times weights bounded above and below by positive constants. The latent law $`p_i`$ on the patch has
 
@@ -23,7 +23,7 @@ The fit enforces parity without specifying the latent probabilities. The square-
 ```math
 E[Y_i]=u_i+O(\epsilon),\qquad
 \frac{E[(Y_i-EY_i)(Y_a-EY_a)(Y_b-EY_b)]}
-     {\operatorname{Cov}(Y_a,Y_b)}
+     {\mathrm{Cov}(Y_a,Y_b)}
 =d_i+O(\epsilon).
 ```
 

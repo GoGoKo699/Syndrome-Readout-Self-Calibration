@@ -19,7 +19,7 @@ Watrous supplies the framework for a measurement with a classical register, tens
 
 For a cube, each of its six faces has a stabilizer that multiplies Pauli $`Z`$ around the face boundary. The face operators commute. Their product is the identity because each cube edge occurs twice. If $`X_i`$ is zero for eigenvalue $`+1`$ and one for eigenvalue $`-1`$, the product identity requires even parity on the six ideal bits. This is an identity of operators, so it holds for any input to the joint measurement. A data fault can change which even pattern occurs.
 
-Watrous's measurement effects $`\mu(x)`$ are the simultaneous eigenspace projectors here. The state of the classical output register is diagonal, with entries $`p(x)=\operatorname{Tr}(\mu(x)\rho)`$. In the project, $`p`$ is left unknown on its allowed support. The noisy report $`Y`$ has a separate distribution $`q`$.
+Watrous's measurement effects $`\mu(x)`$ are the simultaneous eigenspace projectors here. The state of the classical output register is diagonal, with entries $`p(x)=\mathrm{Tr}(\mu(x)\rho)`$. In the project, $`p`$ is left unknown on its allowed support. The noisy report $`Y`$ has a separate distribution $`q`$.
 
 For face $`i`$, write $`u_i=\Pr(Y_i=1\mid X_i=0)`$, $`v_i=\Pr(Y_i=0\mid X_i=1)`$, and $`d_i=1-u_i-v_i`$. With input columns and output rows, the transition matrix and its action on a patch are
 
