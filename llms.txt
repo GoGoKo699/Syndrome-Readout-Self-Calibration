@@ -1,0 +1,49 @@
+# Syndrome Readout Self-Calibration
+
+This project estimates the two directional assignment errors of the face
+detectors of a three-dimensional toric code. It uses one ordinary syndrome
+round per shot, exact cube-parity support for the true syndrome, and
+classical processing of the stored record. The underlying syndrome law is
+unknown.
+
+## Scientific sources
+
+- [Project overview](README.md)
+- [Operational model, fault law, and parity geometry](science/model.md)
+- [Profiled Fisher information and the one-cube versus two-cube proof](science/precision.md)
+- [Initialization, inverse-parity iteration, and finite-shot guarantee](science/fit.md)
+- [Cross-talk, parity leakage, and limits of the assignment model](science/crosstalk.md)
+- [Related work and attribution](references/RELATED_WORK.md)
+- [Reproduction commands and interpretation of the finite checks](verification/README.md)
+
+## Learning route
+
+- [Watrous bridge](learning/WATROUS_BRIDGE.md) gives the single educational
+  anchor, John Watrous's The Theory of Quantum Information (2018), along
+  with the measurement and probability sections, notation, and a worked
+  three-bit example of the shared-face update.
+- [Project understanding map](learning/MILESTONES.md) has exactly 30
+  stable milestones, with 12 background/preliminaries and 18
+  narrative/innovation milestones.
+
+## Reading the result
+
+- Begin with the ideal face outcomes and the conditional detector responses.
+  The latter factor by detector. The ideal face bits can be correlated.
+- Both directions of assignment are unknown. The comparison for the shared
+  face's reverse rate profiles over the other detector rates and the
+  entire patch syndrome law allowed by parity.
+- On the stated sparse-fault operating points, the local per-shot Fisher
+  information is order epsilon^4 for a single incident cube and order
+  epsilon^2 for both incident cubes. The detector parameters are held in
+  the interior, and the local statistical limit at positive epsilon comes
+  before the sparse-fault comparison.
+- Only the shared face toggles both cube checks. The missing shared bit in
+  the physical three-face trace isolates the reverse-direction derivative.
+  Population identification, a regular local information law, and the
+  finite-sample fitting guarantee are different statements.
+- The fitting result has a sparse initialization and a local convergence
+  regime. Use the robustness proof to discuss noise acquired during
+  extraction and departures from independent terminal assignment.
+- The finite checks use simulated data. Hardware behavior and decoder
+  performance require evidence beyond those checks.

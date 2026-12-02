@@ -26,12 +26,12 @@ The fault model sets the operating points and supplies the sparse geometry used 
 
 ## Shared-face geometry
 
-Let $i$ be the shared face, and choose one of its four edges. Let $a$ and $b$ be the outer faces containing that edge, on opposite sides of $i$. Write patterns as sets of faces with bit one. The fault along this edge has local trace $\pi=\{i,a,b\}$ and is the only individual edge fault that hits both $a$ and $b$. The empty pattern has mass $1-O(\epsilon)$ and the trace $\pi$ has mass $\Theta(\epsilon)$.
+Let $i$ be the shared face, and choose one of its four edges. Let $a$ and $b$ be the outer faces containing that edge, on opposite sides of $i$. Write patterns as sets of faces with bit one. The fault along this edge has local trace $`\pi=\{i,a,b\}`$ and is the only individual edge fault that hits both $a$ and $b$. The empty pattern has mass $1-O(\epsilon)$ and the trace $\pi$ has mass $\Theta(\epsilon)$.
 
 | Forbidden pattern | Violated cube checks | Unique one-bit repair | Sensitive to |
 | --- | --- | --- | --- |
-| $\{i\}$ | Both incident cubes | $\varnothing$ | $u_i$ |
-| $\{a,b\}$ | Both incident cubes | $\{i,a,b\}$ | $v_i$ |
+| $`\{i\}`$ | Both incident cubes | $\varnothing$ | $u_i$ |
+| $`\{a,b\}`$ | Both incident cubes | $`\{i,a,b\}`$ | $v_i$ |
 
 The other ten faces are incident to only one check within the patch. This geometric distinction is the basis of both the [statistical comparison](precision.md) and the [fit](fit.md). The two-cube assay applies at each face in parallel using the same full syndrome records. Spatial independence between the resulting estimates is unnecessary.
 
