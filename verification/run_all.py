@@ -12,6 +12,7 @@ def main():
         ["asymmetric_cycle_probe.py"],
         ["asymmetric_cycle_information.py"],
         ["robustness.py"],
+        ["check_cycles.py"],
     ]
     for command in cases:
         print(f"Running {command[0]}", flush=True)

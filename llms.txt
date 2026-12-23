@@ -13,15 +13,13 @@ unknown.
 - [Profiled Fisher information and the one-cube versus two-cube proof](science/precision.md)
 - [Initialization, inverse-parity iteration, and finite-shot guarantee](science/fit.md)
 - [Cross-talk, parity leakage, and limits of the assignment model](science/crosstalk.md)
+- [Four-row calibration](science/four-row-calibration.md) proves an exact identity for unbiased inputs and a weighted guarantee without that promise. It supplies the detector step in the noisy Shor majority theorem.
 - [Related work and attribution](references/RELATED_WORK.md)
 - [Reproduction commands and interpretation of the finite checks](verification/README.md)
 
 ## Learning route
 
-- [Watrous bridge](learning/WATROUS_BRIDGE.md) gives the single educational
-  anchor, John Watrous's The Theory of Quantum Information (2018), along
-  with the measurement and probability sections, notation, and a worked
-  three-bit example of the shared-face update.
+- [Preskill bridge](learning/PRESKILL_BRIDGE.md) begins with Chapter 7 of Quantum Information (March 2026). It extends the two-dimensional toric plaquette example to cubes and relates overlapping checks to the four-row detector calculation.
 - [Project understanding map](learning/MILESTONES.md) has exactly 30
   stable milestones, with 12 background/preliminaries and 18
   narrative/innovation milestones.

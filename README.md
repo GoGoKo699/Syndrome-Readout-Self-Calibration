@@ -11,6 +11,18 @@ The model uses one syndrome round per shot, independent asymmetric detector chan
 
 The comparison profiles out the entire true local syndrome law and the other assignment rates. The detector rates stay in the interior while $\epsilon$ decreases. The [precision proof](science/precision.md) takes the regular local statistical limit at each positive $\epsilon$ first. A real data fault can mark the shared face together with one outer face on each cube. Removing the shared bit from that pattern violates both cube parities. Among single-bit changes, only that detector could produce the violation.
 
+## Four rows and a logical failure probability
+
+[**Logical Error Calibration Threshold**](https://github.com/GoGoKo699/Logical-Error-Calibration-Threshold) asks how many shots reveal the probability that most rows of a rectangular Shor block have odd fault parity. The [four-row calibration proof](science/four-row-calibration.md) here supplies a way to learn the detectors in that experiment.
+
+When the ideal comparisons are unbiased, let $`c_C`$ be the expected product of centered reports around a cycle. Two triangles and their outside cycle reveal the contrast of the shared detector,
+
+```math
+d_{12}=\sqrt{\frac{c_{123}c_{124}}{c_{13241}}}.
+```
+
+For biased comparisons, the eight valid words on four rows still control the detector errors weighted by actual input frequencies. The [logical shot bound](https://github.com/GoGoKo699/Logical-Error-Calibration-Threshold/blob/581ced86a4057db6a92f390a2095cca279bfab5d/science/noisy-comparisons.md) shows why learning rates from ordinary shots leaves the leading order of the minimax cost unchanged. This comparison uses shrinking readout errors and a different geometry from the cubic experiment below.
+
 ## Calibrate from the recorded bits
 
 1. For each face, collect the 11-bit reports on its two incident cubes. Use a marginal and a third cumulant to initialize its two assignment rates.
@@ -30,7 +42,7 @@ Each shot uses the existing face checks without additional prepared calibration 
 | How does this compare with existing syndrome calibration? | [Related work](references/RELATED_WORK.md) |
 | How can I rerun the finite checks? | [Verification](verification/README.md) |
 
-The educational anchor is John Watrous's *The Theory of Quantum Information*. The [Watrous bridge](learning/WATROUS_BRIDGE.md) connects its measurement and probability framework to the project. The [30 milestones](learning/MILESTONES.md) and [reading guide](llms.txt) provide routes through the science.
+The [Preskill bridge](learning/PRESKILL_BRIDGE.md) starts with Chapter 7 of John Preskill’s *Quantum Information* and connects toric-code checks to the cube and four-row calculations. The [30 milestones](learning/MILESTONES.md) and [reading guide](llms.txt) provide routes through the science.
 
 ## Purpose and contact
 

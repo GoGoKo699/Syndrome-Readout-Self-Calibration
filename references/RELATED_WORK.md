@@ -21,3 +21,9 @@ Wiriya and Kurkoski, [EM algorithm for DMC channel estimation in NAND flash memo
 ## Related research projects
 
 [Coherent-Syndrome-Calibration](https://github.com/GoGoKo699/Coherent-Syndrome-Calibration) learns coherent drift signs using trusted phase biases. [Quantum-Local-Syndrome-Compression](https://github.com/GoGoKo699/Quantum-Local-Syndrome-Compression) reduces the number of ideal reports required to reconstruct a particular sparse syndrome. The task here is to estimate the classical apparatus response from an ensemble of ordinary reported syndromes.
+
+## From four-row calibration to logical inference
+
+The [four-row result](../science/four-row-calibration.md) identifies contrasts by cancelling overlapping cycle products for unbiased inputs. For arbitrary biases it controls input-weighted error by uniqueness of every one-bit repair. These statements use small assignment error and exact parity constraints. They do not follow by inserting a new sparsity parameter into the local Fisher comparison for two cubes.
+
+[Logical Error Calibration Threshold](https://github.com/GoGoKo699/Logical-Error-Calibration-Threshold/blob/581ced86a4057db6a92f390a2095cca279bfab5d/science/noisy-comparisons.md) uses that guarantee in a separate minimax problem. It owns the dependent-vote correction, the row-sign estimator and the matching shot bounds for the majority event. The erasure comparison there is related to [Polyanskiy, Suresh and Wu](https://proceedings.mlr.press/v65/polyanskiy17a.html), who study estimation of individual string probabilities from lossy or noisy samples.
