@@ -1,6 +1,8 @@
 # Project understanding map
 
-This map connects the physical syndrome measurement to the calibration method and its precision. It has **30 milestones**. The **12 background/preliminaries milestones** connect the code geometry to a classical inverse problem. The **18 narrative/innovation milestones** follow the lower bound, the two-cube estimator, and the consequences of departing from the model. The [Watrous bridge](WATROUS_BRIDGE.md) gives the single educational source and the project-specific derivations that link it to the map.
+This map connects the physical syndrome measurement to the calibration method and its precision. It has **30 milestones**. The **12 background/preliminaries milestones** connect the code geometry to a classical inverse problem. The **18 narrative/innovation milestones** follow the lower bound, the two-cube estimator, and the consequences of departing from the model. The [Preskill bridge](PRESKILL_BRIDGE.md) starts with John Preskill’s [*Quantum Information*, Chapter 7, *Quantum Error Correction*](https://www.preskill.caltech.edu/ph219/chap7_26_6A.pdf) (March 2026). Section 7.18.1 provides the two-dimensional toric code example. Extending the face checks to a cubic lattice supplies the local parity relations used here.
+
+The bridge also gives [supplementary statistical background](PRESKILL_BRIDGE.md#supplementary-probability-and-statistics) for the inverse and precision calculations. The final comparison uses the [four-row proof](../science/four-row-calibration.md) to show how a change of geometry affects the calibration target.
 
 | Route | Milestones | Main connection |
 |---|---|---|
@@ -22,7 +24,7 @@ This map connects the physical syndrome measurement to the calibration method an
 
 **Conceptual connection.** An edge fault can change more than one face outcome because several face operators share its qubit.
 
-**Source pointers.** [Model and assumptions](../science/model.md), [Watrous bridge](WATROUS_BRIDGE.md).
+**Source pointers.** [Model and assumptions](../science/model.md), [Preskill §7.18.1](PRESKILL_BRIDGE.md#reading-chapter-7).
 
 ### M02 Commuting outcomes
 
@@ -34,7 +36,7 @@ This map connects the physical syndrome measurement to the calibration method an
 
 **Conceptual connection.** A joint probability law can have correlated bits even though every face check commutes with the others.
 
-**Source pointers.** [Model and assumptions](../science/model.md), [Watrous bridge](WATROUS_BRIDGE.md).
+**Source pointers.** [Model and assumptions](../science/model.md), [Preskill §7.1](PRESKILL_BRIDGE.md#reading-chapter-7).
 
 ### M03 Cube parity
 
@@ -46,7 +48,7 @@ This map connects the physical syndrome measurement to the calibration method an
 
 **Conceptual connection.** Parity follows from the physical measurement operators and survives a data error before the measurement.
 
-**Source pointers.** [Model and assumptions](../science/model.md), [Watrous bridge](WATROUS_BRIDGE.md).
+**Source pointers.** [Model and assumptions](../science/model.md), [Preskill §7.18.1](PRESKILL_BRIDGE.md#reading-chapter-7).
 
 ### M04 The neighboring patch
 
@@ -58,7 +60,7 @@ This map connects the physical syndrome measurement to the calibration method an
 
 **Conceptual connection.** A local change can be classified by the parity pattern it toggles, which depends on the incidence geometry.
 
-**Source pointers.** [Model and assumptions](../science/model.md), [Watrous bridge](WATROUS_BRIDGE.md).
+**Source pointers.** [Model and assumptions](../science/model.md), [Preskill §7.18.1](PRESKILL_BRIDGE.md#reading-chapter-7).
 
 ### M05 Asymmetric assignment
 
@@ -70,7 +72,7 @@ This map connects the physical syndrome measurement to the calibration method an
 
 **Conceptual connection.** The unseen prevalence of ideal one-bits is different from the chance that a detector reports zero when the ideal bit was one.
 
-**Source pointers.** [Model and assumptions](../science/model.md), [Watrous bridge](WATROUS_BRIDGE.md).
+**Source pointers.** [Model and assumptions](../science/model.md), [Preskill §7.5.2](PRESKILL_BRIDGE.md#reading-chapter-7).
 
 ### M06 A conditional product model
 
@@ -82,7 +84,7 @@ This map connects the physical syndrome measurement to the calibration method an
 
 **Conceptual connection.** Separately identify the source of correlation and the apparatus that distorts it.
 
-**Source pointers.** [Model and assumptions](../science/model.md), [Watrous bridge](WATROUS_BRIDGE.md).
+**Source pointers.** [Model and assumptions](../science/model.md), [Preskill §7.5.2](PRESKILL_BRIDGE.md#reading-chapter-7).
 
 ### M07 Classical inversion
 
@@ -94,7 +96,7 @@ This map connects the physical syndrome measurement to the calibration method an
 
 **Conceptual connection.** Inversion acts on accumulated shot statistics. It leaves the quantum experiment and its records untouched.
 
-**Source pointers.** [Watrous bridge](WATROUS_BRIDGE.md), [Estimator and guarantee](../science/fit.md).
+**Source pointers.** [Supplementary statistics](PRESKILL_BRIDGE.md#supplementary-probability-and-statistics), [Estimator and guarantee](../science/fit.md).
 
 ### M08 Sparse pre-extraction faults
 
@@ -106,7 +108,7 @@ This map connects the physical syndrome measurement to the calibration method an
 
 **Conceptual connection.** Use the independent edge-fault law to analyze an operating point while leaving the ideal word distribution unknown in the fit.
 
-**Source pointers.** [Model and assumptions](../science/model.md), [Precision and proof](../science/precision.md).
+**Source pointers.** [Preskill §7.5.2](PRESKILL_BRIDGE.md#reading-chapter-7), [Model and assumptions](../science/model.md), [Precision and proof](../science/precision.md).
 
 ### M09 One round and many shots
 
@@ -118,7 +120,7 @@ This map connects the physical syndrome measurement to the calibration method an
 
 **Conceptual connection.** Reusing recorded bits changes the statistic without adding an extraction or claiming independence among face estimates.
 
-**Source pointers.** [Model and assumptions](../science/model.md), [Watrous bridge](WATROUS_BRIDGE.md), [Estimator and guarantee](../science/fit.md).
+**Source pointers.** [Model and assumptions](../science/model.md), [Preskill §7.1](PRESKILL_BRIDGE.md#reading-chapter-7), [Estimator and guarantee](../science/fit.md).
 
 ### M10 Local probability changes
 
@@ -130,7 +132,7 @@ This map connects the physical syndrome measurement to the calibration method an
 
 **Conceptual connection.** With observed probabilities bounded below, comparing derivative norms reveals which perturbation is harder to resolve.
 
-**Source pointers.** [Precision and proof](../science/precision.md), [Watrous bridge](WATROUS_BRIDGE.md).
+**Source pointers.** [Precision and proof](../science/precision.md), [Supplementary statistics](PRESKILL_BRIDGE.md#supplementary-probability-and-statistics).
 
 ### M11 Unknown rates as nuisance
 
@@ -142,7 +144,7 @@ This map connects the physical syndrome measurement to the calibration method an
 
 **Conceptual connection.** A detector rate can affect observations strongly on its own while most of that effect can be imitated by changing nuisance parameters.
 
-**Source pointers.** [Precision and proof](../science/precision.md), [Watrous bridge](WATROUS_BRIDGE.md).
+**Source pointers.** [Precision and proof](../science/precision.md), [Supplementary statistics](PRESKILL_BRIDGE.md#supplementary-probability-and-statistics).
 
 ### M12 The calibration experiment
 
@@ -154,7 +156,7 @@ This map connects the physical syndrome measurement to the calibration method an
 
 **Conceptual connection.** State the operational question before comparing patch sizes. Both patches draw their input from the same experiment.
 
-**Source pointers.** [Model and assumptions](../science/model.md), [Watrous bridge](WATROUS_BRIDGE.md).
+**Source pointers.** [Model and assumptions](../science/model.md), [Preskill §7.10.4](PRESKILL_BRIDGE.md#reading-chapter-7).
 
 ## Phase II — Narrative/innovation
 
@@ -168,7 +170,7 @@ This map connects the physical syndrome measurement to the calibration method an
 
 **Conceptual connection.** A change of hidden probabilities with fixed allowed support leaves those inverse-coordinate equations unchanged at the true apparatus.
 
-**Source pointers.** [Precision and proof](../science/precision.md), [Watrous bridge](WATROUS_BRIDGE.md).
+**Source pointers.** [Precision and proof](../science/precision.md), [Preskill bridge](PRESKILL_BRIDGE.md).
 
 ### M14 Single-bit repair derivatives
 
@@ -228,7 +230,7 @@ This map connects the physical syndrome measurement to the calibration method an
 
 **Conceptual connection.** The same argument applied to the shared face alone isolates its forward direction through the high-probability all-zero word.
 
-**Source pointers.** [Precision and proof](../science/precision.md), [Watrous bridge](WATROUS_BRIDGE.md).
+**Source pointers.** [Precision and proof](../science/precision.md), [Preskill §7.18.1](PRESKILL_BRIDGE.md#reading-chapter-7).
 
 ### M19 The metric after profiling
 
@@ -240,7 +242,7 @@ This map connects the physical syndrome measurement to the calibration method an
 
 **Conceptual connection.** Squaring the separated amplitudes gives $`\Theta(\epsilon^4)`$ for one cube and $`\Theta(\epsilon^2)`$ for the adjacent pair.
 
-**Source pointers.** [Precision and proof](../science/precision.md), [Watrous bridge](WATROUS_BRIDGE.md).
+**Source pointers.** [Precision and proof](../science/precision.md), [Supplementary statistics](PRESKILL_BRIDGE.md#supplementary-probability-and-statistics).
 
 ### M20 From information to local shot cost
 
@@ -276,7 +278,7 @@ This map connects the physical syndrome measurement to the calibration method an
 
 **Conceptual connection.** Order-one and order-$`\epsilon`$ denominators explain why the two directional estimates respond differently to histogram error.
 
-**Source pointers.** [Estimator and guarantee](../science/fit.md), [Watrous bridge](WATROUS_BRIDGE.md).
+**Source pointers.** [Estimator and guarantee](../science/fit.md), [Preskill bridge](PRESKILL_BRIDGE.md).
 
 ### M23 Overlapping patches
 
@@ -300,7 +302,7 @@ This map connects the physical syndrome measurement to the calibration method an
 
 **Conceptual connection.** A lower-bound precision law and a constructive fit are complementary pieces of evidence.
 
-**Source pointers.** [Estimator and guarantee](../science/fit.md), [Watrous bridge](WATROUS_BRIDGE.md).
+**Source pointers.** [Estimator and guarantee](../science/fit.md), [Supplementary statistics](PRESKILL_BRIDGE.md#supplementary-probability-and-statistics).
 
 ### M25 Correlated output faults
 
@@ -354,13 +356,13 @@ This map connects the physical syndrome measurement to the calibration method an
 
 **Central question.** How does this result connect to syndrome-based learning?
 
-**Understanding target.** Compare the task with estimating additive Pauli fault rates, repeating calibration extraction, or estimating known-channel decoder parameters. Identify the different unknowns and access in the project.
+**Understanding target.** Compare learning directional readout rates with learning physical Pauli fault rates. On the two-cube patch, identify the unique repair at the shared face. On four rows, explain why the two violated triangles identify any single changed comparison. State what can be learned if one sign never occurs.
 
 **Prerequisites.** [M12](#m12-the-calibration-experiment), [M20](#m20-from-information-to-local-shot-cost), [M27](#m27-scope-of-the-stability-result), [M28](#m28-finite-verification).
 
-**Conceptual connection.** A common syndrome record does not make two inverse problems equivalent. Attribution and measurement access belong in the scientific comparison.
+**Conceptual connection.** A detector column for an unused input cannot be learned. Weighting errors by the frequency of each input still controls the effect of fitting on a logical probability. Reversing every row sign preserves all comparisons, so the logical estimator needs separate information about one row.
 
-**Source pointers.** [Related work](../references/RELATED_WORK.md), [Model and assumptions](../science/model.md).
+**Source pointers.** [Related work](../references/RELATED_WORK.md), [Model and assumptions](../science/model.md), [Four-row calibration](../science/four-row-calibration.md), [Preskill bridge and Exercise 7.5](PRESKILL_BRIDGE.md#the-same-repair-idea-on-four-rows).
 
 ### M30 The whole argument
 
@@ -370,7 +372,6 @@ This map connects the physical syndrome measurement to the calibration method an
 
 **Prerequisites.** [M20](#m20-from-information-to-local-shot-cost), [M24](#m24-finite-sample-stability), [M26](#m26-ambiguous-error-location), [M28](#m28-finite-verification), [M29](#m29-place-among-calibration-models).
 
-**Conceptual connection.** Give the final one-cube versus adjacent-cube comparison with its resources, order of limits, and model scope.
+**Conceptual connection.** Give the one-cube versus adjacent-cube information laws with their resources and order of limits. Explain why the four-row result concerns weighted calibration at small detector noise and does not change the cube exponents.
 
-**Source pointers.** [Model and assumptions](../science/model.md), [Precision and proof](../science/precision.md), [Estimator and guarantee](../science/fit.md), [Model departures](../science/crosstalk.md).
-
+**Source pointers.** [Model and assumptions](../science/model.md), [Precision and proof](../science/precision.md), [Estimator and guarantee](../science/fit.md), [Model departures](../science/crosstalk.md), [Four-row calibration](../science/four-row-calibration.md).

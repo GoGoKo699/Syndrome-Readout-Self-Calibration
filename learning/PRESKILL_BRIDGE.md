@@ -1,12 +1,28 @@
-# From Watrous to syndrome-readout self-calibration
+# From Preskill’s toric code to syndrome-readout self-calibration
 
-Each run records the noisy outcomes of one ordinary syndrome extraction. A hidden face bit describes the eigenvalue of a commuting check. The detector can misreport either bit value, at rates that need not agree. The calibration task is to learn these two rates from the repeated records, using exact parity relations among the underlying face outcomes.
+The educational anchor is John Preskill’s [*Quantum Information*, Chapter 7, *Quantum Error Correction*](https://www.preskill.caltech.edu/ph219/chap7_26_6A.pdf), updated March 2026. Start with §7.18.1. A square face of the two-dimensional toric code carries a check built from the four qubits around its boundary. This project keeps that local check and arranges the faces on a **three-dimensional cubic lattice**. That change makes a new local test possible. The six ideal signs on a cube must multiply to one.
 
-The educational anchor is **John Watrous, *The Theory of Quantum Information*** (Cambridge University Press, 2018). Section numbers below refer to the January 2018 prepublication manuscript linked by the author. The [author's page](https://cs.uwaterloo.ca/~watrous/TQI/) provides the source and the [front matter](https://cs.uwaterloo.ca/~watrous/TQI/TQI.frontmatter.pdf) locates its sections.
+Each shot records one ordinary syndrome extraction. A hidden face bit describes the sign of a commuting check. The detector can misreport either bit value, at rates that can differ. We want to learn both rates from repeated records without knowing the correct answers on individual shots. The [30 milestones](MILESTONES.md) follow this question from the individual checks through the precision and limits of the fit.
 
-Watrous supplies the framework for a measurement with a classical register, tensor products, empirical frequencies, and relative entropy. The geometry of cubical checks and the calibration argument are built here and in the [scientific account](../science/model.md). Read this bridge alongside the [30 milestones](MILESTONES.md).
+## Reading Chapter 7
 
-## Targeted reading
+| Start in Preskill | Carry into the project | Where to apply it |
+|---|---|---|
+| [§7.1](https://www.preskill.caltech.edu/ph219/chap7_26_6A.pdf#page=7) | A parity comparison can reveal an error while leaving the encoded information unmeasured. | Separate the ideal syndrome from the detector report in [M02](MILESTONES.md#m02-commuting-outcomes). |
+| [§7.10.4](https://www.preskill.caltech.edu/ph219/chap7_26_6A.pdf#page=39) | Stabilizer checks and encoded observables have different roles. | Specify what a calibration shot reveals in [M12](MILESTONES.md#m12-the-calibration-experiment). |
+| [§7.18.1](https://www.preskill.caltech.edu/ph219/chap7_26_6A.pdf#page=58) | Put qubits on edges and multiply Pauli $`Z`$ around each square. | Extend to cubes in [M01–M04](MILESTONES.md#m01-data-edges-and-check-faces) and locate the shared face in [M18](MILESTONES.md#m18-two-cube-unique-repair). |
+| [§7.5.2](https://www.preskill.caltech.edu/ph219/chap7_26_6A.pdf#page=23) | Independent physical errors give a product channel. | In [M06](MILESTONES.md#m06-a-conditional-product-model) and [M08](MILESTONES.md#m08-sparse-pre-extraction-faults) separate the assumption on detector reports from the one on physical data faults. |
+| [Exercise 7.5](https://www.preskill.caltech.edu/ph219/chap7_26_6A.pdf#page=87) | Generalized Shor blocks organize physical qubits into groups. | Compare the cube assay with the separate [four-row experiment](../science/four-row-calibration.md) in [M29](MILESTONES.md#m29-place-among-calibration-models). |
+
+## What changes in three dimensions
+
+In the square lattice, an edge borders two faces. On the cubic lattice used here, four faces meet along an edge. A Pauli $`X`$ fault there reverses the sign of each incident face check because $`X`$ and $`Z`$ anticommute on that qubit. On one cube the fault touches two faces. On two cubes sharing a face through that edge, the visible trace has three faces. Count the shared face once.
+
+These are geometric statements about the [project model](../science/model.md). The assumption that independent detectors subsequently corrupt the true signs is a separate part of the experiment. The statistical precision comparison and the fit below use both parts.
+
+## Supplementary probability and statistics
+
+John Watrous’s [*The Theory of Quantum Information*](https://cs.uwaterloo.ca/~watrous/TQI/) (2018) supplies optional background for the classical calculations. The section numbers use the author’s January 2018 prepublication manuscript.
 
 | What the project needs | Watrous manuscript | How it enters |
 |---|---|---|
@@ -54,7 +70,7 @@ The toy calculation uses known outer responses to show what one update can learn
 
 ## From local distinguishability to a precision comparison
 
-Suppose a normalized observed law varies as $`q+t h`$, where $`\sum_y h_y=0`$ and $`q_y>0`$. Expand the logarithm in Watrous's relative entropy. With natural logarithms the expansion is
+Suppose a normalized observed law varies as $`q+t h`$, where $`\sum_y h_y=0`$ and $`q_y\gt 0`$. Expand the logarithm in Watrous's relative entropy. With natural logarithms the expansion is
 
 ```math
 D_{\mathrm{KL}}(q\Vert q+t h)
@@ -65,4 +81,10 @@ Watrous uses bits, so his relative entropy is this expression divided by $`\ln 2
 
 Inverting the true response maps the nuisance from the hidden law back onto parity-allowed coordinates. The derivative on the forbidden coordinates is therefore a convenient way to see which features of detector error cannot be imitated. In this fixed-size model and for interior detector rates, it gives the same orders as the Fisher metric after profiling. The one-cube reverse direction first appears at order $`\epsilon^2`$ after profiling. The corresponding two-cube direction appears at order $`\epsilon`$. Fisher information squares those orders, giving $`\Theta(\epsilon^4)`$ and $`\Theta(\epsilon^2)`$ per shot. Take the regular local statistical limit at each positive $`\epsilon`$ before comparing small-$`\epsilon`$ laws.
 
-Finite samples have variable frequencies. Use the concentration result in §1.2.2 for bounded per-shot quantities, then track their amplification through the inverse response and the small rare-event denominator. [Model departures](../science/crosstalk.md) add a separate error that more samples need not remove. The [verification guide](../verification/README.md) documents finite checks of these distinctions.
+Finite samples have variable frequencies. Use the concentration result in Watrous §1.2.2 for bounded per-shot quantities, then track their amplification through the inverse response and the small rare-event denominator. [Model departures](../science/crosstalk.md) add a separate error that more samples need not remove. The [verification guide](../verification/README.md) documents finite checks of these distinctions.
+
+## The same repair idea on four rows
+
+Preskill’s Exercise 7.5 studies a square generalized Shor code. In the [related experiment](https://github.com/GoGoKo699/Logical-Error-Calibration-Threshold/blob/main/science/noisy-comparisons.md), the row dimensions and observation rules are specified separately. Write the fault parity of a row as a sign. Multiplying two row signs tells whether the parities agree. Around a triangle each row occurs twice, so the product of all three comparisons must be positive.
+
+On four rows, changing a single comparison violates exactly the two triangles containing that edge. Their common edge identifies the change. In the cube assay only the shared face touches both local constraints. In the six-comparison assay every edge has its own pair of triangles. The [four-row proof](../science/four-row-calibration.md) shows why this distinction controls the average error of a fitted detector even when one input sign is rare. Reversing all row signs leaves the comparisons unchanged, so the logical estimator also needs evidence about the sign of one row.
